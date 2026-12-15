@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7fafc;
+  --foreground: #243447;
+  --navy: #124b7a;
+  --green: #20a464;
+  --emergency: #c62828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition: all 0.2s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #20a464;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #20a464;
+  color: white;
+}
+
+/* Automatic horizontal doctors carousel */
+@keyframes doctors-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-doctors-marquee {
+  animation: doctors-marquee 55s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-doctors-marquee {
+    animation: none;
+  }
+}
